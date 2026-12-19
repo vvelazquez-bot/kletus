@@ -1,0 +1,12 @@
+title = "Kletus gitleaks configuration"
+
+# The default rules stay on; the rule below is added to them.
+[extend]
+useDefault = true
+
+# A marker with no value, used only to prove that the secrets job fails.
+# Test pull requests use it instead of anything shaped like a real key.
+[[rules]]
+id = "kletus-test-secret"
+description = "Kletus test marker, never a real secret"
+regex = '''KLETUS_TEST_SECRET_[A-Z0-9]{16}'''
